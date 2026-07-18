@@ -1,0 +1,21 @@
+.host{
+  --gradient-from: 187 86% 53%;
+  --gradient-to: 270 91% 65%;
+}
+.hero {
+  background: linear-gradient(160deg, #eef4ff 0%, #ffffff 60%);
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.text-gradient-theme {
+    background-image: linear-gradient(to right, hsl(var(--gradient-from)), hsl(var(--gradient-to)));
+    background-clip: text;
+}
+.cursor {
+  animation: blink 0.7s infinite;
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+}

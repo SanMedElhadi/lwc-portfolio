@@ -1,0 +1,20 @@
+<template>
+  <div class="contact-panel">
+    <div class="contact-panel__bg"></div>
+    <div class="contact-panel__inner">
+      <span class="contact-panel__eyebrow">07 — Contact</span>
+      <h2 class="contact-panel__title">Let's build something.</h2>
+      <p class="contact-panel__blurb">{contact.blurb}</p>
+      <div class="contact-panel__links">
+        <template for:each={links} for:item="link">
+          <a key={link.href} href={link.href} target={link.target} rel="noopener" class={link.cssClass}>
+            <svg class="btn-icon" aria-hidden="true">
+              <use xlink:href={link.iconHref}></use>
+            </svg>
+            {link.label}
+          </a>
+        </template>
+      </div>
+    </div>
+  </div>
+</template>

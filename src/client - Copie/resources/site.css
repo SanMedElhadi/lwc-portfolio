@@ -1,0 +1,155 @@
+/* ============================================================
+   SITE THEME — light, warm layer on top of SLDS.
+   Brand accent = gold/amber pulled from the ME / SANNEF logos.
+   Tweak the tokens below to re-skin the whole site.
+   ============================================================ */
+
+:root {
+  /* Surfaces */
+  --bg: #faf8f3;          /* warm off-white page */
+  --surface: #ffffff;     /* cards / boxes */
+  --surface-2: #f4f1ea;   /* raised / hover / inputs */
+  --border: #e7e1d3;      /* warm hairline */
+
+  /* Text */
+  --text: #1f1d18;        /* near-black warm */
+  --text-weak: #6b6557;   /* muted */
+
+  /* Brand gold */
+  --gold: #c9962b;        /* decorative accent */
+  --gold-deep: #9a6f12;   /* links / accessible text + button bg */
+  --gold-soft: #fbe7a8;   /* light tint backgrounds */
+  --accent: var(--gold-deep);
+
+  /* Layout */
+  --site-max-width: 64rem;
+  --shadow: 0 1px 2px rgba(31,29,24,0.06), 0 8px 24px rgba(31,29,24,0.06);
+}
+
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--text); }
+
+.site-shell {
+  max-width: var(--site-max-width);
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+.site-anchor { scroll-margin-top: 5rem; }
+
+/* ---- Text colour overrides ---- */
+.slds-text-color_weak,
+.slds-text-title_caps,
+.slds-text-body_small { color: var(--text-weak) !important; }
+h1, h2, h3,
+.slds-text-heading_large,
+.slds-text-heading_medium,
+.slds-text-heading_small,
+.slds-card__header-title,
+.slds-tile__title { color: var(--text) !important; }
+
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* ---- Surfaces ---- */
+.slds-box,
+.slds-card,
+.slds-welcome-mat,
+.slds-welcome-mat_splash {
+  background: var(--surface) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+  color: var(--text);
+}
+.slds-card__footer { border-top-color: var(--border) !important; }
+
+/* ---- Badges (tags) ---- */
+.slds-badge {
+  background: var(--surface-2) !important;
+  color: var(--text) !important;
+  border: 1px solid var(--border);
+}
+.slds-badge_lightest {
+  background: var(--gold-soft) !important;
+  color: #7a5a0e !important;
+  border-color: #ecd79a;
+}
+
+/* ---- Inputs ---- */
+.slds-input {
+  background: var(--surface) !important;
+  color: var(--text) !important;
+  border-color: var(--border) !important;
+}
+.slds-input:focus { border-color: var(--gold) !important; box-shadow: 0 0 0 2px rgba(201,150,43,0.25) !important; }
+
+/* ---- Buttons: brand accent = gold ---- */
+.slds-button_brand {
+  background-color: var(--gold-deep) !important;
+  border-color: var(--gold-deep) !important;
+  color: #fff !important;
+}
+.slds-button_brand:hover { background-color: #835f0f !important; border-color: #835f0f !important; }
+
+.slds-button_outline-brand {
+  background: transparent !important;
+  border: 1px solid var(--gold-deep) !important;
+  color: var(--gold-deep) !important;
+}
+.slds-button_outline-brand:hover { background: var(--gold-soft) !important; }
+
+.slds-button_neutral {
+  background: var(--surface) !important;
+  border-color: var(--border) !important;
+  color: var(--text) !important;
+}
+
+/* ============================================================
+   Component-level helpers
+   ============================================================ */
+
+/* Sticky top nav */
+.site-nav {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(250, 248, 243, 0.8);
+  backdrop-filter: saturate(140%) blur(8px);
+  border-bottom: 1px solid var(--border);
+}
+.site-nav a { color: var(--text); }
+.site-nav a:hover { color: var(--gold-deep); }
+
+/* Gradient text used in hero headline */
+.text-gradient-theme {
+  background-image: linear-gradient(90deg, #b8860b, var(--gold));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Blinking caret */
+.cursor { animation: blink 0.8s steps(1) infinite; color: var(--gold); }
+@keyframes blink { 0%, 50% { opacity: 1; } 50.01%, 100% { opacity: 0; } }
+
+/* Hero background — soft gold wash */
+.hero {
+  background:
+    radial-gradient(60% 60% at 50% 0%, rgba(201,150,43,0.14), transparent 70%),
+    var(--bg);
+  border-bottom: 1px solid var(--border);
+}
+
+/* Stat cards */
+.stat {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 0.75rem 1rem;
+  text-align: center;
+}
+.stat__value { font-size: 1.5rem; font-weight: 700; color: var(--gold-deep); }
+.stat__label { font-size: 0.75rem; color: var(--text-weak); }
+
+.tag-row { flex-wrap: wrap; }
+.project-card { height: 100%; }

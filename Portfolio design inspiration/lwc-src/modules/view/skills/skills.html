@@ -1,0 +1,39 @@
+<template>
+  <view-title index="03" eyebrow="Skills" heading="What I work with"></view-title>
+
+  <div class="skills-grid">
+    <div class="lang-card">
+      <h3 class="card-eyebrow">Languages</h3>
+      <div class="lang-list">
+        <template for:each={languages} for:item="lang">
+          <div key={lang.key} class="lang-row">
+            <div>
+              <div class="lang-name">{lang.key}</div>
+              <div class={lang.valueClass}>{lang.value}</div>
+            </div>
+            <template if:true={lang.proof}>
+              <a href={lang.proof} target="_blank" rel="noopener" class="proof-link">Proof
+                <svg class="proof-link__icon" aria-hidden="true">
+                  <use xlink:href="/resources/assets/icons/utility-sprite/svg/symbols.svg#new_window"></use>
+                </svg>
+              </a>
+            </template>
+          </div>
+        </template>
+      </div>
+    </div>
+
+    <div class="skill-groups">
+      <template for:each={skills} for:item="group">
+        <div key={group.group} class="skill-card">
+          <h3 class="card-eyebrow card-eyebrow_accent">{group.group}</h3>
+          <div class="tag-row">
+            <template for:each={group.items} for:item="item">
+              <span key={item} class="tag tag_hover">{item}</span>
+            </template>
+          </div>
+        </div>
+      </template>
+    </div>
+  </div>
+</template>

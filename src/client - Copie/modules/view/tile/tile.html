@@ -1,0 +1,35 @@
+<template>
+    <article class="slds-tile slds-media">
+        <div class="slds-media__figure">
+            <span class="slds-icon_container slds-icon_container_circle" title={title}>
+                <!-- Dynamic icon-->
+                <svg class={classString} aria-hidden="true">
+                    <use xlink:href={icon}></use>
+                </svg>
+                <span class="slds-assistive-text">{title}</span>
+            </span>
+        </div>
+        <div class="slds-media__body">
+            <h1 class="slds-tile__title slds-truncate slds-setup-assistant__step-summary-title " title={title}>
+                <span>{title}</span>
+            </h1>
+            <div class="slds-tile__detail">
+                <dl class="slds-list_horizontal slds-wrap">
+                    <template for:each={labels} for:item="label">
+                        <dt key={label.key} class="slds-item_label slds-text-color_weak slds-truncate" title={label.key}>{label.key}</dt>
+                        <dd key={label.value} class={label.color} title={label.value}>
+                            <template if:true={label.proof}>
+                                <a href={label.proof} target="_blank" rel="noopener">
+                                    {label.value}
+                                </a>
+                            </template>
+                            <template if:false={label.proof}>
+                                {label.value}
+                            </template>
+                        </dd>
+                    </template>
+                </dl>
+            </div>
+        </div>
+    </article>
+</template>

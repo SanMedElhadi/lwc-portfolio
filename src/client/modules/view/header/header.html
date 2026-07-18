@@ -1,0 +1,18 @@
+<template>
+  <header class="site-nav">
+    <nav class="site-shell site-nav__inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark">{initials}</span>
+        <span class="brand-name">{name}</span>
+      </a>
+      <ul class="site-nav__links">
+        <template for:each={navItems} for:item="item">
+          <li key={item.href}>
+            <a href={item.href}>{item.label}</a>
+          </li>
+        </template>
+      </ul>
+      <a href="#contact" class="nav-cta">Let's talk</a>
+    </nav>
+  </header>
+</template>

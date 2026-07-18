@@ -1,0 +1,13 @@
+<template>
+  <view-title index="05" eyebrow="Education" heading="Learning &amp; foundations"></view-title>
+
+  <div class="edu-grid">
+    <template for:each={education} for:item="ed">
+      <article key={ed.name} class="edu-card">
+        <p class="edu-card__meta">{ed.meta}</p>
+        <h3 class="edu-card__name">{ed.name}</h3>
+        <p class="edu-card__detail">{ed.detail}</p>
+      </article>
+    </template>
+  </div>
+</template>

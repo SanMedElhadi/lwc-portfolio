@@ -1,0 +1,44 @@
+<template>
+  <view-title title="Work Experience"
+    icon="/resources/assets/icons/standard-sprite/svg/symbols.svg#case"
+    icon-class="slds-icon-standard-case"></view-title>
+
+  <ul>
+    <template for:each={experience} for:item="job">
+      <li key={job.id} class="slds-box slds-box_small slds-m-bottom_medium">
+        <div class="slds-grid slds-grid_align-spread slds-grid_vertical-align-start slds-wrap">
+          <div>
+            <h3 class="slds-text-heading_small">{job.role}</h3>
+            <p class="slds-text-color_weak slds-text-body_small">{job.company} · {job.location}</p>
+          </div>
+          <span class="slds-badge">{job.period}</span>
+        </div>
+
+        <p class="slds-text-body_regular slds-m-vertical_x-small">{job.summary}</p>
+
+        <ul class="slds-list_dotted slds-m-bottom_small">
+          <template for:each={job.bullets} for:item="bullet">
+            <li key={bullet} class="slds-item">{bullet}</li>
+          </template>
+        </ul>
+
+        <ul class="slds-list_horizontal tag-row slds-m-bottom_x-small">
+          <template for:each={job.tags} for:item="tag">
+            <li key={tag} class="slds-item slds-m-right_xx-small">
+              <span class="slds-badge slds-badge_lightest">{tag}</span>
+            </li>
+          </template>
+        </ul>
+
+        <div class="slds-grid slds-wrap">
+          <template for:each={job.stats} for:item="stat">
+            <div key={stat.label} class="stat slds-m-right_x-small slds-m-top_x-small">
+              <div class="stat__value">{stat.value}</div>
+              <div class="stat__label">{stat.label}</div>
+            </div>
+          </template>
+        </div>
+      </li>
+    </template>
+  </ul>
+</template>

@@ -1,0 +1,18 @@
+<template>
+  <view-title title="Education"
+    icon="/resources/assets/icons/standard-sprite/svg/symbols.svg#education"
+    icon-class="slds-icon-standard-education"></view-title>
+
+  <div class="slds-grid slds-wrap slds-gutters">
+    <template for:each={education} for:item="ed">
+      <div key={ed.name}
+        class="slds-col slds-size_1-of-1 slds-medium-size_1-of-1 slds-p-bottom_medium">
+        <article class="slds-box slds-box_small">
+          <p class="slds-text-body_small slds-text-color_weak slds-m-bottom_xx-small">{ed.issuer} · {ed.date}</p>
+          <h3 class="slds-text-heading_small slds-m-bottom_xx-small">{ed.name}</h3>
+          <p class="slds-text-body_small">{ed.detail}</p>
+        </article>
+      </div>
+    </template>
+  </div>
+</template>

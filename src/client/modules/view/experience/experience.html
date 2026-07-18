@@ -1,0 +1,91 @@
+<template>
+  <view-title index="01" eyebrow="Experience" heading="Where I've shipped"></view-title>
+
+  <div class="exp-list">
+    <template for:each={experience} for:item="job">
+      <article key={job.id} class="exp-card card-lift">
+        <div class="exp-card__grid">
+          <div class="logo-tile" style={job.logoStyle}>{job.logo}</div>
+          <div class="exp-card__body">
+            <div class="exp-card__head">
+              <div>
+                <h3 class="exp-card__role">{job.role}</h3>
+                <p class="exp-card__meta">{job.companyLine}</p>
+              </div>
+              <span class="period-pill">{job.period}</span>
+            </div>
+
+            <p class="exp-card__summary">{job.summary}</p>
+
+            <ul class="bullets">
+              <template for:each={job.bullets} for:item="bullet">
+                <li key={bullet} class="bullet">
+                  <svg class="bullet__icon" aria-hidden="true">
+                    <use xlink:href="/resources/assets/icons/utility-sprite/svg/symbols.svg#success"></use>
+                  </svg>
+                  <span>{bullet}</span>
+                </li>
+              </template>
+            </ul>
+
+            <div class="tag-row">
+              <template for:each={job.tags} for:item="tag">
+                <span key={tag} class="tag tag_accent">{tag}</span>
+              </template>
+            </div>
+
+            <template if:true={job.hasStats}>
+              <div class="stat-chips">
+                <template for:each={job.stats} for:item="stat">
+                  <div key={stat.label} class="stat-chip">
+                    <div class="stat-chip__value">{stat.value}</div>
+                    <div class="stat-chip__label">{stat.label}</div>
+                  </div>
+                </template>
+              </div>
+            </template>
+
+            <template if:true={job.hasHighlights}>
+              <div class="exp-highlights">
+                <template for:each={job.highlights} for:item="hl">
+                  <div key={hl.title} class="exp-highlight">
+                    <div class="exp-highlight__head">
+                      <h4 class="exp-highlight__title">{hl.title}</h4>
+                      <span class="exp-highlight__role">{hl.role}</span>
+                    </div>
+                    <p class="exp-highlight__desc">{hl.description}</p>
+                    <div class="tag-row">
+                      <template for:each={hl.tags} for:item="tag">
+                        <span key={tag} class="tag">{tag}</span>
+                      </template>
+                    </div>
+                    <p class="exp-highlight__impact">{hl.impact}</p>
+                  </div>
+                </template>
+              </div>
+            </template>
+          </div>
+        </div>
+      </article>
+    </template>
+  </div>
+
+  <!-- Featured cross-role case study (spans Soljit → Levio) -->
+  <div class="exp-featured">
+    <div class="exp-featured__head">
+      <h4 class="exp-featured__title">{featured.title}</h4>
+      <span class="exp-featured__span">{featured.span}</span>
+    </div>
+    <template for:each={featured.phases} for:item="ph">
+      <p key={ph.label} class="exp-featured__phase">
+        <span class="exp-featured__phase-label">{ph.label}:</span> {ph.text}
+      </p>
+    </template>
+    <div class="tag-row exp-featured__tags">
+      <template for:each={featured.tags} for:item="tag">
+        <span key={tag} class="tag">{tag}</span>
+      </template>
+    </div>
+    <p class="exp-featured__impact">{featured.impact}</p>
+  </div>
+</template>

@@ -1,0 +1,38 @@
+<template>
+  <view-header name={name} nav-items={nav}></view-header>
+
+  <main id="top">
+    <view-hero profile={profile}></view-hero>
+
+    <section class="client-strip">
+      <div class="site-shell">
+        <p class="client-strip__label">Experience across &amp; certified by</p>
+        <div class="client-strip__row">
+          <template for:each={clients} for:item="c">
+            <span key={c} class="client-mark">{c}</span>
+          </template>
+        </div>
+      </div>
+    </section>
+
+    <div class="site-shell">
+      <view-experience id="experience" class="site-anchor"></view-experience>
+      <view-projects id="projects" class="site-anchor"></view-projects>
+      <view-skills id="skills" class="site-anchor"></view-skills>
+      <view-certification id="certifications" class="site-anchor"></view-certification>
+      <view-education id="education" class="site-anchor"></view-education>
+      <view-chat id="chat" class="site-anchor"></view-chat>
+      <view-contact id="contact" class="site-anchor"></view-contact>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <div class="site-footer__left">
+        <span class="site-footer__mark">{initials}</span>
+        <span class="site-footer__copy">© {year} {name}</span>
+      </div>
+      <span class="site-footer__built">Built with LWC OSS + SLDS</span>
+    </div>
+  </footer>
+</template>

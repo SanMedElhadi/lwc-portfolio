@@ -1,0 +1,31 @@
+<template>
+  <section class="hero slds-p-vertical_xx-large">
+    <div class="site-shell slds-text-align_center">
+      <span class="slds-avatar slds-avatar_circle slds-avatar_large slds-m-bottom_small">
+        <img alt={name} src={avatar} title={name} />
+      </span>
+      <div>
+        <span class="slds-badge slds-badge_lightest slds-m-bottom_small">{status}</span>
+      </div>
+      <h1 class="slds-text-heading_large">Hi, I'm {name}</h1>
+      <p class="slds-text-heading_medium slds-m-vertical_medium">
+        <span class="text-gradient-theme">{tagText}</span><span class="cursor">|</span>
+      </p>
+      <p class="slds-text-body_regular slds-text-color_weak slds-m-bottom_medium">{intro}</p>
+
+      <ul class="slds-list_horizontal tag-row slds-m-bottom_medium" style="justify-content:center;">
+        <template for:each={pills} for:item="pill">
+          <li key={pill} class="slds-item slds-m-right_xx-small">
+            <span class="slds-badge">{pill}</span>
+          </li>
+        </template>
+      </ul>
+
+      <div class="slds-grid slds-grid_align-center">
+        <template for:each={ctas} for:item="cta">
+          <a key={cta.href} href={cta.href} class={cta.cssClass}>{cta.label}</a>
+        </template>
+      </div>
+    </div>
+  </section>
+</template>

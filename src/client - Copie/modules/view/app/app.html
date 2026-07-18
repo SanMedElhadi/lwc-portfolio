@@ -1,0 +1,24 @@
+<template>
+  <view-header name={name} nav-items={nav}></view-header>
+
+  <main id="top">
+    <view-hero profile={profile}></view-hero>
+
+    <div class="site-shell slds-p-vertical_large">
+      <view-experience id="experience" class="site-anchor"></view-experience>
+      <view-projects id="projects" class="site-anchor slds-m-top_xx-large"></view-projects>
+      <view-skills id="skills" class="site-anchor slds-m-top_xx-large"></view-skills>
+      <div class="slds-grid">
+        <view-education id="education" class="slds-col slds-size_1-of-2 slds-p-horizontal_small site-anchor slds-m-top_xx-large"></view-education>
+        <view-certification id="certifications" class="slds-col slds-size_1-of-2 slds-p-horizontal_small site-anchor slds-m-top_xx-large"></view-certification>
+        
+      </div>
+      <view-chat id="chat" class="site-anchor slds-m-top_xx-large"></view-chat>
+      <view-contact id="contact" class="site-anchor slds-m-top_xx-large"></view-contact>
+    </div>
+  </main>
+
+  <footer class="slds-p-around_large slds-text-align_center slds-text-color_weak slds-text-body_small">
+    © {year} {name} · Built with LWC OSS + SLDS
+  </footer>
+</template>

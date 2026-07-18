@@ -1,0 +1,23 @@
+<template>
+  <view-title index="04" eyebrow="Certifications" heading="Certified"></view-title>
+
+  <div class="cert-list">
+    <template for:each={certifications} for:item="cert">
+      <article key={cert.name} class="cert-row">
+        <span class="cert-row__date">{cert.date}</span>
+        <span class="cert-row__div"></span>
+        <div class="cert-row__body">
+          <h3>{cert.name}</h3>
+          <p>{cert.issuer}</p>
+        </div>
+        <template if:true={cert.href}>
+          <a href={cert.href} target="_blank" rel="noopener" title={cert.hrefLabel} class="cert-row__link">
+            <svg aria-hidden="true">
+              <use xlink:href="/resources/assets/icons/utility-sprite/svg/symbols.svg#new_window"></use>
+            </svg>
+          </a>
+        </template>
+      </article>
+    </template>
+  </div>
+</template>

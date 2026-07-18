@@ -1,0 +1,44 @@
+<template>
+  <h2 class="slds-text-heading_medium slds-m-bottom_x-small">Ask me anything</h2>
+  <p class="slds-text-color_weak slds-m-bottom_medium">
+    An AI assistant that answers questions about my experience.
+  </p>
+
+  <div class="slds-box slds-box_small chat-window">
+    <ul class="slds-m-bottom_small">
+      <template for:each={messages} for:item="msg">
+        <li key={msg.id} class={msg.cssClass}>
+          <span class="slds-badge slds-badge_lightest">{msg.who}</span>
+          <p class="slds-m-top_xx-small">{msg.text}</p>
+        </li>
+      </template>
+      <template if:true={isLoading}>
+        <li class="slds-text-color_weak">
+          <span class="slds-badge slds-badge_lightest">AI</span>
+          <p class="slds-m-top_xx-small">Thinking…</p>
+        </li>
+      </template>
+    </ul>
+
+    <div class="slds-form-element">
+      <div class="slds-form-element__control slds-grid slds-gutters_xx-small">
+        <input
+          type="text"
+          class="slds-input"
+          placeholder="e.g. What's your experience with LWC?"
+          value={draft}
+          onkeyup={handleKeyup}
+          oninput={handleInput}
+          disabled={isLoading}
+        />
+        <button
+          class="slds-button slds-button_brand slds-m-left_xx-small"
+          onclick={handleSend}
+          disabled={isLoading}
+        >
+          Send
+        </button>
+      </div>
+    </div>
+  </div>
+</template>

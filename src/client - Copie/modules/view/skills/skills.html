@@ -1,0 +1,32 @@
+<template>
+  <view-title title="Skills"
+    icon="/resources/assets/icons/standard-sprite/svg/symbols.svg#skill"
+    icon-class="slds-icon-standard-skill"></view-title>
+
+  <div class="slds-grid slds-wrap slds-gutters">
+    <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-3 slds-p-bottom_medium">
+      <view-tile title="Languages"
+        icon="/resources/assets/icons/standard-sprite/svg/symbols.svg#person_language"
+        icon-class="slds-icon-standard-person_language slds-icon_large"
+        labels={languages}></view-tile>
+    </div>
+
+    <div class="slds-col slds-size_1-of-1 slds-medium-size_2-of-3 slds-grid slds-wrap slds-gutters">
+      <template for:each={skills} for:item="group">
+        <div key={group.group}
+          class="slds-col slds-size_1-of-2 slds-medium-size_1-of-3 slds-p-bottom_medium">
+          <div class="slds-box slds-box_small" style="min-height:170px;">
+            <h3 class="slds-text-title_caps slds-text-color_weak slds-m-bottom_small slds-text-align_center">{group.group}</h3>
+            <ul class="slds-list_horizontal tag-row slds-grid_align-center">
+              <template for:each={group.items} for:item="item">
+                <li key={item} class="slds-item slds-m-right_xx-small slds-m-bottom_xx-small">
+                  <span class="slds-badge">{item}</span>
+                </li>
+              </template>
+            </ul>
+          </div>
+        </div>
+      </template>
+    </div>
+  </div>
+</template>

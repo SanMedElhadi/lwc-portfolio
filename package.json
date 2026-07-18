@@ -1,0 +1,24 @@
+{
+  "name": "lwc-portfolio",
+  "version": "1.0.0",
+  "description": "Interactive CV / portfolio built with LWC OSS + SLDS, hosted as a static site.",
+  "license": "MIT",
+  "scripts": {
+    "copy:slds": "copyfiles -u 4 \"node_modules/@salesforce-ux/design-system/assets/styles/**/*\" \"node_modules/@salesforce-ux/design-system/assets/images/**/*\" \"node_modules/@salesforce-ux/design-system/assets/icons/**/*\" src/client/resources/assets",
+    "prebuild": "npm run copy:slds",
+    "build": "lwc-services build -m production --webpack ./webpack.custom.js",
+    "prewatch": "npm run copy:slds",
+    "watch": "lwc-services watch --webpack ./webpack.custom.js",
+    "serve": "lwc-services serve"
+  },
+  "devDependencies": {
+    "copyfiles": "^2.4.1",
+    "lwc-services": "^3.0.4"
+  },
+  "dependencies": {
+    "@salesforce-ux/design-system": "^2.24.4"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

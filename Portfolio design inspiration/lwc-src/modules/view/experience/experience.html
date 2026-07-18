@@ -1,0 +1,52 @@
+<template>
+  <view-title index="01" eyebrow="Experience" heading="Where I've shipped"></view-title>
+
+  <div class="exp-list">
+    <template for:each={experience} for:item="job">
+      <article key={job.id} class="exp-card card-lift">
+        <div class="exp-card__grid">
+          <div class="logo-tile" style={job.logoStyle}>{job.logo}</div>
+          <div class="exp-card__body">
+            <div class="exp-card__head">
+              <div>
+                <h3 class="exp-card__role">{job.role}</h3>
+                <p class="exp-card__meta">{job.companyLine}</p>
+              </div>
+              <span class="period-pill">{job.period}</span>
+            </div>
+
+            <p class="exp-card__summary">{job.summary}</p>
+
+            <ul class="bullets">
+              <template for:each={job.bullets} for:item="bullet">
+                <li key={bullet} class="bullet">
+                  <svg class="bullet__icon" aria-hidden="true">
+                    <use xlink:href="/resources/assets/icons/utility-sprite/svg/symbols.svg#success"></use>
+                  </svg>
+                  <span>{bullet}</span>
+                </li>
+              </template>
+            </ul>
+
+            <div class="tag-row">
+              <template for:each={job.tags} for:item="tag">
+                <span key={tag} class="tag tag_accent">{tag}</span>
+              </template>
+            </div>
+
+            <template if:true={job.hasStats}>
+              <div class="stat-chips">
+                <template for:each={job.stats} for:item="stat">
+                  <div key={stat.label} class="stat-chip">
+                    <div class="stat-chip__value">{stat.value}</div>
+                    <div class="stat-chip__label">{stat.label}</div>
+                  </div>
+                </template>
+              </div>
+            </template>
+          </div>
+        </div>
+      </article>
+    </template>
+  </div>
+</template>

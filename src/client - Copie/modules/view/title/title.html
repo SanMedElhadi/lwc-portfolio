@@ -1,0 +1,19 @@
+<template>
+  <div class="slds-card__header slds-grid slds-m-top_xx-large slds-m-bottom_large">
+    <div class="slds-media slds-media_center slds-has-flexi-truncate">
+      <div class="slds-media__figure">
+        <span class={titleClass} title={title}>
+          <svg class="slds-icon slds-icon_small" aria-hidden="true">
+            <use xlink:href={icon}></use>
+          </svg>
+          <span class="slds-assistive-text">{title}</span>
+        </span>
+      </div>
+      <div class="slds-media__body">
+        <h2 class="slds-card__header-title">
+          <span class="slds-truncate" title={title}>{title}</span>
+        </h2>
+      </div>
+    </div>
+  </div>
+</template>

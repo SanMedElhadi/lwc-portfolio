@@ -1,0 +1,14 @@
+<template>
+  <view-title title="Let's talk"
+    icon="/resources/assets/icons/standard-sprite/svg/symbols.svg#people"
+    icon-class="slds-icon-standard-people"></view-title>
+
+  <div class="slds-box slds-box_small slds-text-align_center">
+    <p class="slds-text-body_regular slds-m-bottom_medium">{contact.blurb}</p>
+    <div class="slds-grid slds-grid_align-center">
+      <template for:each={links} for:item="link">
+        <a key={link.href} href={link.href} class={link.cssClass}>{link.label}</a>
+      </template>
+    </div>
+  </div>
+</template>

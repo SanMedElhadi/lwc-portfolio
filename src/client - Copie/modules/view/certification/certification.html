@@ -1,0 +1,36 @@
+<template>
+  <view-title title="Certifications"
+    icon="/resources/assets/icons/standard-sprite/svg/symbols.svg#title_party"
+    icon-class="slds-icon-standard-title_party"></view-title>
+
+  <div class="slds-grid slds-wrap slds-gutters">
+    <template for:each={certifications} for:item="cert">
+      <div key={cert.name}
+        class="slds-col slds-size_1-of-1 slds-medium-size_1-of-1 slds-p-bottom_medium">
+        <article class="slds-box slds-box_small">
+            <div class="slds-grid">
+                <div class="slds-col slds-size_1-of-8 slds-text-align_center slds-m-right_small slds-align_absolute-center">
+                    <p class="slds-text-body_small slds-text-color_strong">{cert.date}</p>          
+                </div>
+                <div class="slds-col slds-size_6-of-8 slds-p-vertical_small">
+                    <h3 class="slds-text-heading_small slds-m-bottom_xx-small">{cert.name}</h3>
+                    <p class="slds-text-body_small slds-text-color_weak">{cert.issuer}</p>
+                </div>
+                <div class="slds-col slds-size_1-of-8 slds-p-vertical_medium">
+                    <template if:true={cert.href}>
+                        <a href={cert.href} target="_blank" rel="noopener"
+                            class="slds-button slds-button_icon slds-float_right">
+                            <svg class="slds-icon slds-icon_small slds-icon-text-success" aria-hidden="true">
+                                <use xlink:href="/resources/assets/icons/utility-sprite/svg/symbols.svg#slack_new_window"></use>
+                            </svg>
+                        </a>
+                    </template>
+                </div>
+            </div>
+          <!-- <h3 class="slds-text-heading_small slds-m-bottom_xx-small">{cert.name}</h3>
+          <p class="slds-text-body_small slds-text-color_weak">{cert.issuer} · {cert.date}</p> -->
+        </article>
+      </div>
+    </template>
+  </div>
+</template>

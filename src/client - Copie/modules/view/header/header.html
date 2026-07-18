@@ -1,0 +1,14 @@
+<template>
+  <header class="site-nav slds-p-vertical_x-small">
+    <nav class="site-shell slds-grid slds-grid_align-spread slds-grid_vertical-align-center">
+      <a href="#top" class="slds-text-heading_small slds-text-title_caps">{name}</a>
+      <ul class="slds-list_horizontal slds-has-dividers_left-space">
+        <template for:each={navItems} for:item="item">
+          <li key={item.href} class="slds-item">
+            <a href={item.href}>{item.label}</a>
+          </li>
+        </template>
+      </ul>
+    </nav>
+  </header>
+</template>

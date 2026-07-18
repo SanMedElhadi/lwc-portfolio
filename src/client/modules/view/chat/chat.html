@@ -1,0 +1,68 @@
+<template>
+  <view-title index="06" eyebrow="Ask me" heading="Ask me anything" accent="violet"></view-title>
+  <p class="section-sub">An AI assistant trained on my CV. Ask about my experience, skills, or availability.</p>
+
+  <div class="chat">
+    <div class="chat__head">
+      <span class="chat__avatar">
+        <svg aria-hidden="true">
+          <use xlink:href="/resources/assets/icons/utility-sprite/svg/symbols.svg#einstein"></use>
+        </svg>
+      </span>
+      <span class="chat__name">ME Assistant</span>
+      <span class="chat__demo">DEMO</span>
+    </div>
+
+    <div class="chat__log">
+      <!-- Empty-state illustration. Toggle via CHAT_ART_ENABLED in chat.js. -->
+      <template if:true={showArt}>
+        <div class="chat-art">
+          <svg class="chat-art__svg" viewBox="0 0 240 150" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <circle class="chat-art__ring" cx="118" cy="72" r="54" />
+            <rect class="chat-art__bubble" x="60" y="46" width="116" height="58" rx="16" />
+            <circle class="chat-art__dot" cx="98" cy="75" r="5" />
+            <circle class="chat-art__dot" cx="118" cy="75" r="5" />
+            <circle class="chat-art__dot" cx="138" cy="75" r="5" />
+            <path class="chat-art__spark" d="M176 34 l4.5 11 l11 4.5 l-11 4.5 l-4.5 11 l-4.5 -11 l-11 -4.5 l11 -4.5 z"></path>
+            <path class="chat-art__spark chat-art__spark_sm" d="M58 104 l2.6 6.4 l6.4 2.6 l-6.4 2.6 l-2.6 6.4 l-2.6 -6.4 l-6.4 -2.6 l6.4 -2.6 z"></path>
+          </svg>
+          <p class="chat-art__caption">Ask me anything about Mohammed's work</p>
+        </div>
+      </template>
+
+      <template for:each={messages} for:item="msg">
+        <div key={msg.id} class={msg.rowClass}>
+          <div class={msg.bubbleClass}>{msg.text}</div>
+        </div>
+      </template>
+      <template if:true={isLoading}>
+        <div class="chat-row">
+          <div class="chat-bubble chat-bubble_ai chat-bubble_typing">Thinking…</div>
+        </div>
+      </template>
+    </div>
+
+    <div class="chat__input">
+      <input
+        type="text"
+        class="chat__field"
+        placeholder="e.g. What's your experience with LWC?"
+        value={draft}
+        onkeyup={handleKeyup}
+        oninput={handleInput}
+        disabled={isLoading}
+      />
+      <button class="chat__send" onclick={handleSend} disabled={isLoading}>Send
+        <svg aria-hidden="true">
+          <use xlink:href="/resources/assets/icons/utility-sprite/svg/symbols.svg#send"></use>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="chat__suggest">
+    <template for:each={suggestions} for:item="q">
+      <button key={q} class="suggest-chip" data-q={q} onclick={handleSuggest}>{q}</button>
+    </template>
+  </div>
+</template>

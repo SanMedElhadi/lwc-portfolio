@@ -1,0 +1,7 @@
+node_modules/
+dist/
+src/client/resources/assets/
+.DS_Store
+*.log
+.env
+.vercel

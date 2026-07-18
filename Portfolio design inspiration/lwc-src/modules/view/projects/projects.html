@@ -1,0 +1,50 @@
+<template>
+  <view-title index="02" eyebrow="Projects" heading="Selected work"></view-title>
+
+  <div class="proj-grid">
+    <template for:each={projects} for:item="project">
+      <article key={project.id} class="proj-card card-lift">
+        <div class="proj-card__head">
+          <div class="proj-card__title">
+            <svg class="proj-card__icon" aria-hidden="true">
+              <use xlink:href="/resources/assets/icons/utility-sprite/svg/symbols.svg#open_folder"></use>
+            </svg>
+            <h3>{project.title}</h3>
+          </div>
+          <span class={project.badgeClass}>{project.badge}</span>
+        </div>
+
+        <p class="proj-card__summary">{project.summary}</p>
+
+        <template if:true={project.hasStats}>
+          <div class="proj-stats">
+            <template for:each={project.stats} for:item="stat">
+              <div key={stat.label} class="proj-stat">
+                <svg class="proj-stat__icon" aria-hidden="true">
+                  <use xlink:href={stat.iconHref}></use>
+                </svg>
+                <span class="proj-stat__value">{stat.value}</span>
+                <span class="proj-stat__label">{stat.label}</span>
+              </div>
+            </template>
+          </div>
+        </template>
+
+        <div class="tag-row">
+          <template for:each={project.tags} for:item="tag">
+            <span key={tag} class="tag">{tag}</span>
+          </template>
+        </div>
+
+        <template if:true={project.href}>
+          <a href={project.href} target="_blank" rel="noopener" class="proj-link">
+            {project.hrefLabel}
+            <svg class="proj-link__icon" aria-hidden="true">
+              <use xlink:href="/resources/assets/icons/utility-sprite/svg/symbols.svg#new_window"></use>
+            </svg>
+          </a>
+        </template>
+      </article>
+    </template>
+  </div>
+</template>
